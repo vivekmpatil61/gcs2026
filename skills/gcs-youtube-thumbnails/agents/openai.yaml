@@ -1,0 +1,7 @@
+interface:
+  display_name: "GCS YouTube Thumbnails"
+  short_description: "Create images with the GCS YouTube Thumbnails template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-gcs-youtube-thumbnails to create an image with this template."
+policy:
+  allow_implicit_invocation: true
