@@ -542,6 +542,8 @@
       min-height:0;
       aspect-ratio:auto;
     }
+    .modal-reference { width:100%; max-width:900px; padding:0.65rem 1.5rem 0; }
+    .modal-reference a { display:inline-flex; align-items:center; min-height:44px; color:var(--gold); font-size:0.85rem; }
     .modal-footer {
       width:100%; max-width:900px;
       padding:0.8rem 1.5rem;

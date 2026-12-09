@@ -56,6 +56,10 @@
     pendingYoutubeVideoId = videoId;
     document.getElementById('modalEp').textContent = tutorial.epNum;
     document.getElementById('modalTitle').textContent = tutorial.title;
+    const title = tutorial.title.trim();
+    const isCharcoalEyeLesson = /^how to draw a realistic (?:male )?eye\b/i.test(title)
+      && /\bcharcoal\b/i.test(title);
+    document.getElementById('modalReference').hidden = !isCharcoalEyeLesson;
     const modalOverlay = document.getElementById('modalOverlay');
     modalOverlay.classList.add('open');
     modalOverlay.setAttribute('aria-hidden', 'false');
@@ -608,7 +612,7 @@
 
   document.getElementById('modalOverlay').addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const items = Array.from(event.currentTarget.querySelectorAll('button, input, select, iframe, [tabindex="0"]'))
+    const items = Array.from(event.currentTarget.querySelectorAll('button, input, select, iframe, a[href], [tabindex="0"]'))
       .filter(item => !item.disabled && !item.hidden && item.getClientRects().length);
     const first = items[0], last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
