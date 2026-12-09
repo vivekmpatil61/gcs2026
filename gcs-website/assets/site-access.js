@@ -57,7 +57,11 @@
     } catch (_) { /* Library selection remains available without browser storage. */ }
   }
 
-  function updateLibraryHeading(signedIn) {
+  function updateLibraryView(firstName = '') {
+    const signedIn = Boolean(firstName);
+    const studentLink = document.getElementById('navStudentLink');
+    studentLink.textContent = signedIn ? `Hi, ${firstName}` : 'Student Login';
+    studentLink.href = signedIn ? '#vidLib' : '#pwGate';
     document.getElementById('videoLibraryLabel').textContent = signedIn ? 'Student library' : 'Video Library';
     document.getElementById('videoLibraryTitle').textContent = signedIn ? 'Your lesson library' : 'Get a feel for learning with me.';
     document.getElementById('videoLibraryIntro').textContent = signedIn
@@ -127,6 +131,7 @@
       document.getElementById('pwLoading').style.display = 'none';
 
       if (data.approved && data.user && Array.isArray(data.tutorials)) {
+        const firstName = String(data.user.givenName || '').trim() || 'artist';
         activeAccessToken = tokenResponse.access_token;
         completedTutorials = new Set(Array.isArray(data.completedVideoIds) ? data.completedVideoIds : []);
         loadStudentPlayback(data.user.email || '');
@@ -135,7 +140,7 @@
         document.getElementById('vidUserEmail').textContent = data.user.email || '';
 
         document.getElementById('pwWelcome').textContent =
-          `Welcome, ${data.user.givenName || 'artist'}! Loading your tutorials...`;
+          `Welcome, ${firstName}! Loading your tutorials...`;
         document.getElementById('pwWelcome').style.display = 'block';
 
         // Token expiry affects server requests, not an already authorised lecture.
@@ -147,7 +152,7 @@
         document.getElementById('pwGate').style.display = 'none';
         document.getElementById('vidLib').hidden = false;
         document.getElementById('vidLib').classList.add('open');
-        updateLibraryHeading(true);
+        updateLibraryView(firstName);
         document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
       } else {
         activeAccessToken = '';
@@ -195,7 +200,7 @@
     setProgressStatus('');
     document.getElementById('vidLib').hidden = true;
     document.getElementById('vidLib').classList.remove('open');
-    updateLibraryHeading(false);
+    updateLibraryView();
     document.getElementById('publicPreview').hidden = false;
     document.getElementById('pwGate').style.display = 'block';
     document.getElementById('pwWelcome').style.display = 'none';

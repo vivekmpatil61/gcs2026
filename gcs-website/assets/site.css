@@ -40,6 +40,7 @@
     .nav-cta:hover { background:#e8bc30; }
     .nav-cta-short { display:none; }
     .nav-student-btn { background:transparent; color:#aaaaaa; padding:0.45rem 1.1rem; border-radius:var(--r); font-size:0.78rem; font-weight:500; text-decoration:none; border:1px solid rgba(255,255,255,0.15); transition:all 0.2s; }
+    .nav-student-btn[href="#vidLib"] { max-width:clamp(6.5rem, 28vw, 10rem); overflow:hidden; text-overflow:ellipsis; }
     .nav-student-btn:hover { color:#ffffff; border-color:rgba(255,255,255,0.4); }
 
     /* ── HERO ──────────────────────────────────────────── */
@@ -737,7 +738,7 @@
 /* Navigation and learning path */
 .nav-menu-toggle { display:none; }
 nav a { white-space:nowrap; }
-#pwGate, #registration { scroll-margin-top:90px; }
+#pwGate, #vidLib, #registration { scroll-margin-top:90px; }
 .curriculum-topic { max-width:1100px; border-bottom:1px solid rgba(255,255,255,0.16); }
 .curriculum-topic > summary { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1.35rem 0; cursor:pointer; list-style:none; }
 .curriculum-topic > summary::-webkit-details-marker { display:none; }

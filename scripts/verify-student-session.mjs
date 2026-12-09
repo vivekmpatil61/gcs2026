@@ -19,7 +19,7 @@ let requests = [];
 let rejectProgress = false;
 let timers = 0;
 const library = {
-  approved: true, user: { email: 'student@example.test' }, expiresIn: 3000,
+  approved: true, user: { email: 'student@example.test', givenName: 'Vivek' }, expiresIn: 3000,
   tutorials: [{ id: 'lesson00001', title: 'Test lesson' }], completedVideoIds: []
 };
 const google = { accounts: { oauth2: {
@@ -54,6 +54,8 @@ vm.runInContext(`
 await context.handleGoogleResponse({ access_token: 'original', expires_in: 3600 });
 assert.equal(element('vidLib').hidden, false, 'approved sign-in reveals student controls');
 assert.equal(element('videoLibraryTitle').textContent, 'Your lesson library');
+assert.equal(element('navStudentLink').textContent, 'Hi, Vivek');
+assert.equal(element('navStudentLink').href, '#vidLib');
 vm.runInContext("currentVideoId = 'lesson00001'; activeLibrary = 'core-studio';", context);
 now = 3100 * 1000;
 assert.equal(timers, 0, 'token expiry must not schedule a forced logout');
@@ -67,6 +69,7 @@ await saving;
 assert.equal(requests.at(-1).accessToken, 'renewed');
 assert.equal(requests.at(-1).action, 'student_progress_set');
 assert.equal(renderCount, 1, 'renewal must preserve the library selection and player');
+assert.equal(element('navStudentLink').textContent, 'Hi, Vivek', 'renewal preserves the greeting');
 assert.equal(closed, 0);
 assert.equal(vm.runInContext('activeLibrary', context), 'core-studio');
 assert.equal(vm.runInContext('currentVideoId', context), 'lesson00001');
@@ -91,11 +94,15 @@ const signingOut = context.toggleTutorialProgress('lesson00001');
 context.signOut();
 assert.equal(element('vidLib').hidden, true, 'sign-out hides all student controls');
 assert.equal(element('videoLibraryTitle').textContent, 'Get a feel for learning with me.');
+assert.equal(element('navStudentLink').textContent, 'Student Login');
+assert.equal(element('navStudentLink').href, '#pwGate');
 await popup.callback({ access_token: 'late-renewal' });
 await signingOut;
 assert.equal(vm.runInContext('activeAccessToken', context), '', 'late renewal cannot undo sign-out');
 
+delete library.user.givenName;
 await context.handleGoogleResponse({ access_token: 'new-login', expires_in: 3600 });
+assert.equal(element('navStudentLink').textContent, 'Hi, artist');
 rejectProgress = true;
 await context.toggleTutorialProgress('lesson00001');
 assert.match(element('courseProgressStatus').textContent, /verification expired/);
@@ -105,5 +112,6 @@ context.signOut();
 library.approved = false;
 await context.handleGoogleResponse({ access_token: 'not-approved', expires_in: 3600 });
 assert.equal(element('vidLib').hidden, true, 'an unapproved sign-in cannot reveal student controls');
+assert.equal(element('navStudentLink').textContent, 'Student Login');
 assert.equal(vm.runInContext('activeAccessToken', context), '');
 console.log('✓ Student expiry, progress renewal, cancellation, account mismatch, sign-out race and rejected-token recovery verified');
