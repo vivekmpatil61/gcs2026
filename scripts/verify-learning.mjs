@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
@@ -324,3 +324,30 @@ history.back();
 assert.equal(run('currentVideoId'), '');
 console.log('✓ Playback restore, account isolation, preview permissions, search/filter combinations, counts, completion updates, keyboard focus and library resets verified');
 console.log('✓ Remembered library isolation, unavailable storage, previous/next boundaries, Back/Forward, rapid reopen and sign-out history verified');
+
+const references = [
+  ['How to Draw Little Krishna with Charcoal | Janmashtami Special Tutorial', 'little-krishna-grid-reference.jpg'],
+  ['How to Draw Pikachu Using Grid Method | Realistic Grid Drawing for Beginners', 'pikachu-grid-reference.jpg'],
+  ['How to draw a realistic coconut | Texture, fibres and shading', 'coconut-grid-reference.jpg'],
+  ['How to Draw a Realistic Lipstick | Metallic Shading', 'lipstick-reference.jpg'],
+  ['Draw a Cute Cartoon Bird Using a Grid | One Square at a Time', 'cartoon-bird-grid-reference.jpg'],
+  ['How to Draw a Realistic Male Eye with Charcoal', 'male-eye-reference.jpeg'],
+  ['How to Draw a Realistic Eye | Graphite Pencil Tutorial']
+];
+const referenceLessons = references.map(([title], index) => ({
+  id: `refer00000${index}`, title, libraries: ['core-studio']
+}));
+ctx.closePlayer(null);
+login('references@example.test');
+ctx.renderTutorials(referenceLessons);
+ctx.selectTutorialLibrary('core-studio');
+for (const [index, [, file]] of references.entries()) {
+  ctx.openPlayer(referenceLessons[index].id);
+  assert.equal(get('modalReference').hidden, !file);
+  if (file) {
+    const path = `gcs-website/assets/${file}`;
+    assert.ok(existsSync(path), `${file} must exist`);
+    assert.equal(get('modalReferenceDownload').href, `/${path}`);
+  }
+}
+console.log('✓ Tutorial reference downloads and switching to a lesson without a reference verified');

@@ -4,6 +4,14 @@
   let playerHistoryClosing = false;
   let queuedPlayerVideoId = '';
 
+  const lessonReferenceFiles = new Map([
+    ['how to draw little krishna with charcoal', 'little-krishna-grid-reference.jpg'],
+    ['how to draw pikachu using grid method', 'pikachu-grid-reference.jpg'],
+    ['how to draw a realistic coconut', 'coconut-grid-reference.jpg'],
+    ['how to draw a realistic lipstick', 'lipstick-reference.jpg'],
+    ['draw a cute cartoon bird using a grid', 'cartoon-bird-grid-reference.jpg']
+  ]);
+
   function recordPlayerHistory(videoId) {
     try {
       const history = window.history;
@@ -56,10 +64,15 @@
     pendingYoutubeVideoId = videoId;
     document.getElementById('modalEp').textContent = tutorial.epNum;
     document.getElementById('modalTitle').textContent = tutorial.title;
-    const title = tutorial.title.trim();
-    const isCharcoalEyeLesson = /^how to draw a realistic (?:male )?eye\b/i.test(title)
-      && /\bcharcoal\b/i.test(title);
-    document.getElementById('modalReference').hidden = !isCharcoalEyeLesson;
+    const title = tutorial.title.trim().toLowerCase();
+    const lessonTitle = title.split('|', 1)[0].trim();
+    const isCharcoalEyeLesson = /^how to draw a realistic (?:male )?eye\b/.test(title)
+      && /\bcharcoal\b/.test(title);
+    const referenceFile = isCharcoalEyeLesson ? 'male-eye-reference.jpeg' : lessonReferenceFiles.get(lessonTitle);
+    document.getElementById('modalReference').hidden = !referenceFile;
+    if (referenceFile) {
+      document.getElementById('modalReferenceDownload').href = `/gcs-website/assets/${referenceFile}`;
+    }
     const modalOverlay = document.getElementById('modalOverlay');
     modalOverlay.classList.add('open');
     modalOverlay.setAttribute('aria-hidden', 'false');
