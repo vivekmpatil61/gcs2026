@@ -326,6 +326,7 @@ console.log('✓ Playback restore, account isolation, preview permissions, searc
 console.log('✓ Remembered library isolation, unavailable storage, previous/next boundaries, Back/Forward, rapid reopen and sign-out history verified');
 
 const references = [
+  ['How to Draw Realistic Drapery | Fabric Folds, Light and Shadow | Charcoal Pencil Drawing', 'drapery-reference.jpeg'],
   ['How to Draw Little Krishna with Charcoal | Janmashtami Special Tutorial', 'little-krishna-grid-reference.jpg'],
   ['How to Draw Pikachu Using Grid Method | Realistic Grid Drawing for Beginners', 'pikachu-grid-reference.jpg'],
   ['How to draw a realistic coconut | Texture, fibres and shading', 'coconut-grid-reference.jpg'],

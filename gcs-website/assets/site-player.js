@@ -5,6 +5,7 @@
   let queuedPlayerVideoId = '';
 
   const lessonReferenceFiles = new Map([
+    ['how to draw realistic drapery', 'drapery-reference.jpeg'],
     ['how to draw little krishna with charcoal', 'little-krishna-grid-reference.jpg'],
     ['how to draw pikachu using grid method', 'pikachu-grid-reference.jpg'],
     ['how to draw a realistic coconut', 'coconut-grid-reference.jpg'],
