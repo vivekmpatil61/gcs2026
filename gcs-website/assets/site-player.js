@@ -67,15 +67,17 @@
     document.getElementById('modalTitle').textContent = tutorial.title;
     const title = tutorial.title.trim().toLowerCase();
     const lessonTitle = title.split('|', 1)[0].trim();
+    const usesCharcoal = /\bcharcoal\b/.test(title);
     const isCharcoalEyeLesson = /^how to draw a realistic (?:male )?eye\b/.test(title)
-      && /\bcharcoal\b/.test(title);
+      && usesCharcoal;
     const isLongHairLesson = /\b(?:long(?: wavy)?|(?:full )?open) hair\b/.test(lessonTitle)
-      && /\bcharcoal\b/.test(title);
-    const isCurlyHairLesson = /\bcurly hair\b/.test(lessonTitle)
-      && /\bcharcoal\b/.test(title);
+      && usesCharcoal;
+    const isCurlyHairLesson = /\bcurly hair\b/.test(lessonTitle) && usesCharcoal;
+    const isStraightHairLesson = /\bstraight hair\b/.test(lessonTitle) && usesCharcoal;
     const referenceFile = lessonReferenceFiles.get(lessonTitle)
       || (isCharcoalEyeLesson && 'male-eye-reference.jpeg')
-      || (isLongHairLesson && 'charcoal-long-hair-reference.jpg');
+      || (isLongHairLesson && 'charcoal-long-hair-reference.jpg')
+      || (isStraightHairLesson && 'charcoal-straight-hair-reference.jpg');
     const references = isCurlyHairLesson
       ? [
         ['charcoal-curly-hair-reference.jpg', 'curly hair study'],

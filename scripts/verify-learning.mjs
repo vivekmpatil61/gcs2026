@@ -338,7 +338,8 @@ const references = [
   ['How to Draw Full Open Hair Using Charcoal', 'charcoal-long-hair-reference.jpg'],
   ['How to Draw Realistic Curly Hair Using Charcoal | Shape & Shading',
     'charcoal-curly-hair-reference.jpg', 'charcoal-hair-comparison-reference.jpg'],
-  ['How to Draw Straight Hair Using Charcoal'],
+  ['How to Draw Realistic Straight Hair Using Charcoal | Highlights & Texture', 'charcoal-straight-hair-reference.jpg'],
+  ['How to Draw Straight Hair Using Graphite'],
   ['How to Draw Curly Hair Using Graphite'],
   ['How to Draw Realistic Long Hair | Graphite Pencil Tutorial']
 ];
