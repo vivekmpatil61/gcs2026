@@ -333,10 +333,15 @@ const references = [
   ['How to Draw a Realistic Lipstick | Metallic Shading', 'lipstick-reference.jpg'],
   ['Draw a Cute Cartoon Bird Using a Grid | One Square at a Time', 'cartoon-bird-grid-reference.jpg'],
   ['How to Draw a Realistic Male Eye with Charcoal', 'male-eye-reference.jpeg'],
-  ['How to Draw a Realistic Eye | Graphite Pencil Tutorial']
+  ['How to Draw a Realistic Eye | Graphite Pencil Tutorial'],
+  ['How to Draw Realistic Long Hair | Charcoal Drawing Tutorial', 'charcoal-long-hair-reference.jpg'],
+  ['How to Draw Full Open Hair Using Charcoal', 'charcoal-long-hair-reference.jpg'],
+  ['How to Draw Straight Hair Using Charcoal'],
+  ['How to Draw Curly Hair Using Charcoal'],
+  ['How to Draw Realistic Long Hair | Graphite Pencil Tutorial']
 ];
 const referenceLessons = references.map(([title], index) => ({
-  id: `refer00000${index}`, title, libraries: ['core-studio']
+  id: `refer${String(index).padStart(6, '0')}`, title, libraries: ['core-studio']
 }));
 ctx.closePlayer(null);
 login('references@example.test');

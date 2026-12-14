@@ -69,7 +69,11 @@
     const lessonTitle = title.split('|', 1)[0].trim();
     const isCharcoalEyeLesson = /^how to draw a realistic (?:male )?eye\b/.test(title)
       && /\bcharcoal\b/.test(title);
-    const referenceFile = isCharcoalEyeLesson ? 'male-eye-reference.jpeg' : lessonReferenceFiles.get(lessonTitle);
+    const isLongHairLesson = /\b(?:long(?: wavy)?|(?:full )?open) hair\b/.test(lessonTitle)
+      && /\bcharcoal\b/.test(title);
+    const referenceFile = lessonReferenceFiles.get(lessonTitle)
+      || (isCharcoalEyeLesson && 'male-eye-reference.jpeg')
+      || (isLongHairLesson && 'charcoal-long-hair-reference.jpg');
     document.getElementById('modalReference').hidden = !referenceFile;
     if (referenceFile) {
       document.getElementById('modalReferenceDownload').href = `/gcs-website/assets/${referenceFile}`;
