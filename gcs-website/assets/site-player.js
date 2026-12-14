@@ -71,13 +71,26 @@
       && /\bcharcoal\b/.test(title);
     const isLongHairLesson = /\b(?:long(?: wavy)?|(?:full )?open) hair\b/.test(lessonTitle)
       && /\bcharcoal\b/.test(title);
+    const isCurlyHairLesson = /\bcurly hair\b/.test(lessonTitle)
+      && /\bcharcoal\b/.test(title);
     const referenceFile = lessonReferenceFiles.get(lessonTitle)
       || (isCharcoalEyeLesson && 'male-eye-reference.jpeg')
       || (isLongHairLesson && 'charcoal-long-hair-reference.jpg');
-    document.getElementById('modalReference').hidden = !referenceFile;
-    if (referenceFile) {
-      document.getElementById('modalReferenceDownload').href = `/gcs-website/assets/${referenceFile}`;
-    }
+    const references = isCurlyHairLesson
+      ? [
+        ['charcoal-curly-hair-reference.jpg', 'curly hair study'],
+        ['charcoal-hair-comparison-reference.jpg', 'straight, curly and braid study']
+      ]
+      : referenceFile ? [[referenceFile, 'reference image']] : [];
+    const referencePanel = document.getElementById('modalReference');
+    referencePanel.replaceChildren(...references.map(([file, label]) => {
+      const link = document.createElement('a');
+      link.href = `/gcs-website/assets/${file}`;
+      link.download = file;
+      link.textContent = `Download ${label} (JPG)`;
+      return link;
+    }));
+    referencePanel.hidden = references.length === 0;
     const modalOverlay = document.getElementById('modalOverlay');
     modalOverlay.classList.add('open');
     modalOverlay.setAttribute('aria-hidden', 'false');

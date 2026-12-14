@@ -336,8 +336,10 @@ const references = [
   ['How to Draw a Realistic Eye | Graphite Pencil Tutorial'],
   ['How to Draw Realistic Long Hair | Charcoal Drawing Tutorial', 'charcoal-long-hair-reference.jpg'],
   ['How to Draw Full Open Hair Using Charcoal', 'charcoal-long-hair-reference.jpg'],
+  ['How to Draw Realistic Curly Hair Using Charcoal | Shape & Shading',
+    'charcoal-curly-hair-reference.jpg', 'charcoal-hair-comparison-reference.jpg'],
   ['How to Draw Straight Hair Using Charcoal'],
-  ['How to Draw Curly Hair Using Charcoal'],
+  ['How to Draw Curly Hair Using Graphite'],
   ['How to Draw Realistic Long Hair | Graphite Pencil Tutorial']
 ];
 const referenceLessons = references.map(([title], index) => ({
@@ -347,13 +349,16 @@ ctx.closePlayer(null);
 login('references@example.test');
 ctx.renderTutorials(referenceLessons);
 ctx.selectTutorialLibrary('core-studio');
-for (const [index, [, file]] of references.entries()) {
+for (const [index, [, ...files]] of references.entries()) {
   ctx.openPlayer(referenceLessons[index].id);
-  assert.equal(get('modalReference').hidden, !file);
-  if (file) {
+  const panel = get('modalReference');
+  assert.equal(panel.hidden, files.length === 0);
+  assert.equal(panel.children.length, files.length);
+  for (const [linkIndex, file] of files.entries()) {
     const path = `gcs-website/assets/${file}`;
     assert.ok(existsSync(path), `${file} must exist`);
-    assert.equal(get('modalReferenceDownload').href, `/${path}`);
+    assert.equal(panel.children[linkIndex].href, `/${path}`);
+    assert.equal(panel.children[linkIndex].download, file);
   }
 }
 console.log('✓ Tutorial reference downloads and switching to a lesson without a reference verified');
